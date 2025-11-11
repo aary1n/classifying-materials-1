@@ -26,15 +26,15 @@ The project explores **machine learning techniques for classifying materials** b
 ---
 
 ### 🗂️ Repository Structure
-/data → input datasets (CSV, TXT, etc.)
+`/data` → input datasets (CSV, TXT, etc.)
 
-/src → Python source code (models, utils, preprocessing)
+`/src` → Python source code (models, utils, preprocessing)
 
-/notebooks → exploratory notebooks & prototyping
+`/notebooks` → exploratory notebooks & prototyping
 
-/results → generated plots, metrics, and tables
+`/results` → generated plots, metrics, and tables
 
-/report → final write-up & figures
+`/report` → final write-up & figures
 
 ---
 
@@ -69,4 +69,83 @@ pip install -r requirements.txt
 
 ### 🌱 2. Create your own branch
 
-Never work directly on main.
+Never work directly on `main`.
+
+```bash
+git checkout -b <your-name>/<feature-name>
+```
+
+Examples:
+- `ken/data-visualisation`
+- `vanessa/theory-section`
+- `aaroh/world-domination`
+- `lizhen/testing-script`
+
+### ✏️ 3. Make and save changes
+
+After editing or adding files:
+
+```bash
+git add .
+git commit -m "Add baseline model and accuracy plot"
+```
+
+💡 Use short but descriptive commit messages - no generic “update” commits, please...
+
+### 🚀 4. Push your branch to GitHub
+
+```bash
+git push origin <your-branch-name>
+```
+
+Then go to the Pull Requests tab on GitHub → New Pull Request → set base = main and compare = your branch.
+
+### 🔍 5. Request review & merge
+
+Assign Aaryan as reviewer.
+
+Wait for the review before merging to main.
+
+Resolve any comments or conflicts that appear.
+
+⚠️ Only Aaryan merges into main for now.
+
+### 🔄 6. Keep your local copy up to date
+
+```bash
+git checkout main
+git pull origin main
+```
+
+If you already have a feature branch:
+
+```bash
+git checkout <your-branch>
+git merge main
+```
+
+| Command                   | Action                |
+| ------------------------- | --------------------- |
+| `git status`              | See what’s changed    |
+| `git add .`               | Stage all changes     |
+| `git commit -m "message"` | Commit your work      |
+| `git pull`                | Update local files    |
+| `git push`                | Upload branch         |
+| `git log --oneline`       | View commit history   |
+| `git diff`                | Compare current edits |
+
+✅ Contribution Checklist
+
+Before pushing, try to ensure:
+- Code runs without errors
+
+- Notebook outputs cleared if not needed
+
+- Figures saved in `/results`
+
+- Descriptive commit message used
+
+- Branch up to date with main
+
+💡 Tip: Keep commits small and frequent - easier to review, easier to revert if something breaks.
+
