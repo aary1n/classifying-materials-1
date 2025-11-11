@@ -35,3 +35,38 @@ The project explores **machine learning techniques for classifying materials** b
 /results → generated plots, metrics, and tables
 
 /report → final write-up & figures
+
+---
+
+---
+
+## 🧭 Git & Contribution Guide
+
+To keep our workflow clean and avoid merge chaos, please follow these steps whenever you contribute:
+
+---
+
+### ⚙️ 1. Set up the repository
+
+**Clone the repo**
+```bash
+git clone https://github.com/<your-username>/classifying-materials-1.git
+cd classifying-materials-1
+```
+
+Create or activate the environment
+
+```bash
+conda env create -f environment.yml
+conda activate mate50001
+```
+
+or, if using pip:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 🌱 2. Create your own branch
+
+Never work directly on main.
