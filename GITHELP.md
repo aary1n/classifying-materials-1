@@ -150,7 +150,7 @@ git revert <commit-hash>
 
 ### ❓ Do I have to use the terminal?
 No.  
-In VS Code, open the **Source Control** panel (branch icon) — you can stage, commit, push, and pull with buttons.
+In VS Code, open the **Source Control** panel (branch icon) - you can stage, commit, push, and pull with buttons.
 
 ---
 
@@ -160,7 +160,7 @@ They keep everyone’s work separate so nobody overwrites anyone else’s progre
 ---
 
 ### ❓ How often should I push?
-Small, frequent commits are best — ideally after every working change or each day.
+Small, frequent commits are best. Ideally after every working change or each day.
 
 ---
 
@@ -172,7 +172,7 @@ Always `git pull` before opening one.
 ---
 
 ### ❓ Can I upload files via the GitHub web interface?
-Please don’t — it can desynchronise your local copy.  
+Please don’t - it can desynchronise your local copy.  
 Use `git push` from your terminal instead.
 
 ---
