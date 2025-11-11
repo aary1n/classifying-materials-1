@@ -27,7 +27,11 @@ The project explores **machine learning techniques for classifying materials** b
 
 ### 🗂️ Repository Structure
 /data → input datasets (CSV, TXT, etc.)
+
 /src → Python source code (models, utils, preprocessing)
+
 /notebooks → exploratory notebooks & prototyping
+
 /results → generated plots, metrics, and tables
+
 /report → final write-up & figures
