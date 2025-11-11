@@ -76,14 +76,17 @@ git merge main
 ---
 
 ### ❓ What’s a merge conflict?
-It happens when two people edit the same lines differently.  
+
+It happens when two people edit the **same lines** differently.  
 Git marks the file like this:
 
-```markdown
+```diff
 <<<<<<< HEAD
-your version
+# 👈 This is *your* version (current branch)
+print("Hello from my branch!")
 =======
-someone else's version
+# 👈 This is *someone else’s* version (main branch)
+print("Hello from main!")
 >>>>>>> main
 ```
 
