@@ -11,8 +11,7 @@ Below are answers to the most common questions when first using Git and GitHub.
 2. In VS Code, open a terminal (Ctrl + Shift + ') and run:
 
 ```bash
-git clone https://github.com/
-aary1n/classifying-materials-1.git
+git clone https://github.com/aary1n/classifying-materials-1.git
 cd classifying-materials-1
 ```
 
