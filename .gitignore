@@ -1,0 +1,61 @@
+# Data (large, reproducible from source)
+data/raw/**
+data/interim/**
+data/processed/**
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Results (track metrics/tables/figures, ignore heavy models)
+results/models/**
+!results/models/.gitkeep
+
+# Jupyter
+**/.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments and dotenv
+.env
+.venv/
+venv/
+env/
+*.env
+
+# Build & packaging
+build/
+dist/
+.eggs/
+*.egg-info/
+
+# Testing & type checking artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Editors/IDEs
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary artifacts
+*.log
+*.tmp
+
+# Serialized model artifacts (if created outside results/models)
+*.pkl
+*.joblib
+*.pickle
+
+
