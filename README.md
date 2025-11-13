@@ -1,151 +1,186 @@
-# 🧠 Classifying Materials - Team 1
+---
+
+# **🧠 Classifying Materials - Team 1**
+
 ### Imperial College London | MATE50001 Computational Challenge 2025-26
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
 ![License](https://img.shields.io/badge/License-Academic-green)
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
+![Status](https://img.shields.io/badge/Status-In_Progress-yellow)
 ![Team](https://img.shields.io/badge/Team-1-gold)
 
 ---
 
 ## 🧩 Overview
-This repository contains **Team 1’s** submission for the *Computational Challenge 2025-26* module component of **MATE50001 - Mathematics & Computing**.  
-The project explores **machine learning techniques for classifying materials** based on their physical and structural properties, integrating data processing, model training, and results interpretation.
+
+This repository contains **Team 1’s** submission for the *Computational Challenge 2025-26*, part of **MATE50001 - Mathematics & Computing**.
+Our goal is to classify materials based on their physical and structural properties using **machine learning**, following a fully reproducible and collaborative workflow.
+
+The project integrates:
+
+* data processing
+* exploratory analysis
+* feature engineering
+* model training
+* visualisation
+* documentation & reporting
+
+All development follows a **flat, co-owned structure** where every team member contributes across multiple domains.
 
 ---
 
-### 👥 Team Members
-| Name |
-|:--|
-| **Aaryan Sharif** |
-| **Ken Ogawa** |
-| **Aaroh Jain** |
-| **Vanessa Zhang** |
-| **Li Zhen Ong** |
+## 👥 Team Members
+
+* **Aaryan Sharif**
+* **Ken Ogawa**
+* **Aaroh Jain**
+* **Vanessa Zhang**
+* **Li Zhen Ong**
+
+We work as a **peer group**, not a hierarchy.
 
 ---
 
-### 🗂️ Repository Structure
-`/data` → input datasets (CSV, TXT, etc.)
+## 🗂️ Repository Structure
 
-`/src` → Python source code (models, utils, preprocessing)
-
-`/notebooks` → exploratory notebooks & prototyping
-
-`/results` → generated plots, metrics, and tables
-
-`/report` → final write-up & figures
-
----
+```
+/data          → datasets (CSV/TXT)
+/src           → preprocessing, utilities, ML code
+/notebooks     → EDA, prototyping, modelling
+/results       → plots, metrics, saved figures
+/report        → final write-up & assets
+/docs          → role matrix, decisions, pipeline notes
+```
 
 ---
 
-## 🧭 Git & Contribution Guide
+# 🌐 Team Culture - **Flat Structure, Shared Ownership**
 
-To keep our workflow clean and avoid merge chaos, please follow these steps whenever you contribute:
+We operate as a **flat engineering team**.
+
+Our principles:
+
+* **No hierarchy, no leads, no gatekeepers**
+* **Every directory is co-owned by multiple people**
+* **Anyone may contribute to any domain**
+* **Code, not individuals, is the source of authority**
+* **Pull requests replace managerial approval**
+* **Decision logs capture choices, not “owners”**
+* **Shared authorship is the default**
+* **Learning is expected, not optional**
+
+This team is composed of five highly capable individuals, and our workflow reflects mutual trust, competence, and respect.
 
 ---
 
-### ⚙️ 1. Set up the repository
+# 🧭 Contribution Workflow (Flat Model)
 
-**Clone the repo**
+### ⚙️ 1. Clone and set up environment
+
 ```bash
 git clone https://github.com/<your-username>/classifying-materials-1.git
 cd classifying-materials-1
 ```
 
-Create or activate the environment
+Conda:
 
 ```bash
 conda env create -f environment.yml
 conda activate mate50001
 ```
 
-or, if using pip:
+or pip:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 🌱 2. Create your own branch
+---
+
+### 🌱 2. Always create a feature branch
 
 Never work directly on `main`.
 
 ```bash
-git checkout -b <your-name>/<feature-name>
+git checkout -b feature/<feature-name>
 ```
 
-Examples:
-- `ken/data-visualisation`
-- `vanessa/theory-section`
-- `aaroh/world-domination`
-- `lizhen/testing-script`
+Examples (work-based, don't worry. PRs will credit you 😉):
 
-### ✏️ 3. Make and save changes
+* `feature/data-cleaning`
+* `feature/eda-correlation`
+* `feature/model-evaluation`
+* `feature/report-discussion`
 
-After editing or adding files:
+---
+
+### ✏️ 3. Commit your work
 
 ```bash
 git add .
-git commit -m "Add baseline model and accuracy plot"
+git commit -m "Add confusion matrix plot and explanation"
 ```
 
-💡 Use short but descriptive commit messages - no generic “update” commits, please...
+Keep commits *small, clear,* and *easy to revert.*
 
-### 🚀 4. Push your branch to GitHub
+---
+
+### 🚀 4. Push and open a Pull Request
 
 ```bash
-git push origin <your-branch-name>
+git push origin feature/<feature-name>
 ```
 
-Then go to the Pull Requests tab on GitHub → New Pull Request → set base = main and compare = your branch.
+Then open a PR on GitHub.
+Describe your change and link any relevant notebooks or decisions.
 
-### 🔍 5. Request review & merge
+---
 
-Assign Aaryan as reviewer.
+### 🔍 5. Peer Review (Decentralised)
 
-Wait for the review before merging to main.
+* Any **two team members** can approve a PR.
+* The **author cannot merge their own PR**.
+* Reviewers rotate or self-select - completely flat.
+* Use comments to discuss modelling choices or plots.
 
-Resolve any comments or conflicts that appear.
+This reinforces shared responsibility and cross-domain understanding.
 
-⚠️ Only Aaryan merges into main for now.
+---
 
-### 🔄 6. Keep your local copy up to date
+### 🔄 6. Keep branches up to date
 
 ```bash
 git checkout main
 git pull origin main
-```
-
-If you already have a feature branch:
-
-```bash
-git checkout <your-branch>
+git checkout feature/<feature-name>
 git merge main
 ```
 
-| Command                   | Action                |
-| ------------------------- | --------------------- |
-| `git status`              | See what’s changed    |
-| `git add .`               | Stage all changes     |
-| `git commit -m "message"` | Commit your work      |
-| `git pull`                | Update local files    |
-| `git push`                | Upload branch         |
-| `git log --oneline`       | View commit history   |
-| `git diff`                | Compare current edits |
+---
 
-✅ Contribution Checklist
+## 🗃️ Commit & Git Tips
 
-Before pushing, try to ensure:
-- Code runs without errors
+| Command                 | Meaning           |
+| :---------------------- | :---------------- |
+| `git status`            | See changed files |
+| `git add .`             | Stage all changes |
+| `git commit -m "<msg>"` | Commit            |
+| `git pull`              | Update local repo |
+| `git push`              | Push branch       |
+| `git log --oneline`     | View history      |
+| `git diff`              | See changes       |
 
-- Notebook outputs cleared if not needed
+---
 
-- Figures saved in `/results`
+# 📄 Additional Documentation
 
-- Descriptive commit message used
+* **Role Matrix (Flat Structure):** `/docs/ROLEMATRIX.md`
+* **ML Pipeline Plan:** `/docs/ML_Pipeline.md`
+* **Decision Log:** `/docs/decisions.md` *(to be added)*
 
-- Branch up to date with main
+---
 
-💡 Tip: Keep commits small and frequent - easier to review, easier to revert if something breaks.
+> *“I would like to die on Mars. Just not on impact.”*
+> - Team 1 | Imperial College London
+
 
