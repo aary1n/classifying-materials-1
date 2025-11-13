@@ -15,13 +15,13 @@ The project explores **machine learning techniques for classifying materials** b
 ---
 
 ### 👥 Team Members
-| Role | Name |
-|:--|:--|
-| TBD | **Aaryan Sharif** |
-| TBD | **Ken Ogawa** |
-| TBD | **Aaroh Jain** |
-| TBD | **Vanessa Zhang** |
-| TBD| **Li Zhen Ong** |
+| Name |
+|:--|
+| **Aaryan Sharif** |
+| **Ken Ogawa** |
+| **Aaroh Jain** |
+| **Vanessa Zhang** |
+| **Li Zhen Ong** |
 
 ---
 
