@@ -88,6 +88,24 @@ The first push needs `-u` to link it.
 git push -u origin <your-branch-name>
 ```
 
+After that, future pushes are just:
+
+```bash
+git push
+```
+
+### 5. Create a Pull Request
+
+Go to GitHub. You’ll see a banner saying:
+
+“Your branch had recent pushes. Compare & pull request.”
+
+Click it, write a short description, and submit.
+
+### 6. Wait for approval → then merge into `main`
+
+---
+
 ### ❓ I made edits but nothing shows on GitHub!
 You probably didn’t push them yet. Run:
 
