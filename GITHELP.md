@@ -49,6 +49,45 @@ The one with the `*` is the one you’re on.
 
 ---
 
+## ❓ Wait, what even is a branch?!
+
+Whenever you add something new, **do it on your own branch** instead of pushing directly to `main`.
+
+### 1. Check what branch you're on
+```bash
+git branch
+```
+
+You should see `* main` highlighted if you're on main.
+
+### 2. Make a new branch.
+
+Name it after what you're working on. Examples:
+
+`aaroh-ml-pipeline`
+`ken-preprocessing`
+`vanessa-graphs`
+`lz-cleanup`
+
+```bash
+git checkout -b <your-branch-name>
+```
+
+### 3. Do your work on the branch and commit it.
+
+```bash
+git add .
+git commit -m "Add preprocessing script"
+```
+
+### 4. Push your branch to GitHub.
+
+The first push needs `-u` to link it.
+
+```bash
+git push -u origin <your-branch-name>
+```
+
 ### ❓ I made edits but nothing shows on GitHub!
 You probably didn’t push them yet. Run:
 
