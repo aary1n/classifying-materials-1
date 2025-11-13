@@ -12,7 +12,7 @@ Below are answers to the most common questions when first using Git and GitHub.
 
 ```bash
 git clone https://github.com/
-<your-username>/classifying-materials-1.git
+aary1n/classifying-materials-1.git
 cd classifying-materials-1
 ```
 
