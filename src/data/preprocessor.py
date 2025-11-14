@@ -1,12 +1,12 @@
 from __future__ import annotations
-
 from dataclasses import dataclass 
 from typing import Tuple, Optional
 
+import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, LabelEncoder
-import numpy as np
+from sklearn.impute import SimpleImputer
 
 @dataclass
 class DataPreprocessor:
@@ -14,24 +14,48 @@ class DataPreprocessor:
     # constructor variables 
     csv_path: str # file-path to the dataset we want to preprocess
     label_col: str # target labels
-    test_size: float = 0 # how much of the data set to allocate to the test set
-    random_state: int = 0 # to ensure reproducibility 
-    dropna: bool = True # drop rows with missing values or not
+    test_size: float = 0.2 # how much of the data set to allocate to the test set
+    random_state: int = 42 # seed to initialise a pseudo-random number generator. think minecraft seed lol
+    dropna: bool = True # drop rows with missing values or not. will add imputation for = False?
 
     # fitted objects
     scaler: Optional[StandardScaler] = None
     label_encoder: Optional[LabelEncoder] = None
+    imputer: Optional[SimpleImputer] = None
 
     def load(self) -> pd.DataFrame:
         # load the csv into a pandas dataframe
-        df = pd.read_csv(self.csv_path)
-        return df
+        return pd.read_csv(self.csv_path)
     
     def clean(self, df: pd.DataFrame) -> pd.DataFrame:
         # drop rows with any missing values
         if self.dropna:
-            df = df.dropna(axis=0)
-        # add imputation??
+            return df.dropna(axis=0)
         return df 
     
     # pre-processing pipeline: load --> clean --> encode labels --> split --> scale.
+
+    def split_encode_scale(self, df: pd.DataFrame) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        X = df.drop(columns=[self.label_col])
+        y = df[self.label_col]
+
+        # encode labels
+        self.label_encoder = LabelEncoder()
+        y_enc = self.label_encoder.fit_transform(y)
+
+        # train/test split
+        X_train, X_test, y_train, y_test = train_test_split(
+            X, y_enc, test_size=self.test_size, random_state=self.random_state, stratify=y_enc
+        )
+
+        # impute numeric 
+        self.imputer = SimpleImputer(strategy="median")
+        X_train = self.imputer.fit_transform(X_train)
+        X_test = self.imputer.transform(X_test)
+
+        # scale for non-tree models
+        self.scaler = StandardScaler()
+        X_train_scaled = self.scaler.fit_transform(X_train)
+        X_test_scaled = self.scaler.transform(X_test)
+
+        return X_train_scaled, X_test_scaled, y_train, y_test
