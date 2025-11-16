@@ -33,13 +33,13 @@ class DataPreprocessor:
             return df.dropna(axis=0)
         return df 
 
-    def save_data(self, df: pd.DataFrame, output_path: str) -> None:
+    def save_cleaned_data(self, df: pd.DataFrame, output_path: str) -> None:
         '''Saves cleaned dataframe to path specified by user as a CSV file
         df = DataFrame to be saved
         output_path = where the file will be written 
         '''
         df.to_csv(output_path, index=False) #name the file when writing the file path
-        return
+        
     
     # pre-processing pipeline: load --> clean --> encode labels --> split --> scale.
 
