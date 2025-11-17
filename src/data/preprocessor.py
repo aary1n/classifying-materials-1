@@ -67,3 +67,11 @@ class DataPreprocessor:
         X_test_scaled = self.scaler.transform(X_test)
 
         return X_train_scaled, X_test_scaled, y_train, y_test
+
+    def process(self) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        # in scripts we can just do
+        # prep = DataPreprocessor(csv_path="...", label_col="label")
+        # X_train, X_test, y_train, y_test = prep.process()
+        df = self.load()
+        df = self.clean(df)
+        return self.split_encode_scale(df)
