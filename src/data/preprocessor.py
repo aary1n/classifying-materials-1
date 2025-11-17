@@ -67,3 +67,4 @@ class DataPreprocessor:
         X_test_scaled = self.scaler.transform(X_test)
 
         return X_train_scaled, X_test_scaled, y_train, y_test
+    
