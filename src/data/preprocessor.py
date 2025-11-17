@@ -32,6 +32,14 @@ class DataPreprocessor:
         if self.dropna:
             return df.dropna(axis=0)
         return df 
+
+    def save_cleaned_data(self, X_train_scaled: np.ndarray, X_test_scaled: np.ndarray, y_train: np.ndarray, y_test: np.ndarray, output_path: str) -> None:
+        """
+        Saves the processed numpy arrays to a.npz file.
+        These can be accessed using a np.load(file_path: str)
+        """
+        np.savez(output_path, X_train_scaled=X_train_scaled, X_test_scaled=X_test_scaled, y_train=y_train, y_test=y_test)
+        
     
     # pre-processing pipeline: load --> clean --> encode labels --> split --> scale.
 
