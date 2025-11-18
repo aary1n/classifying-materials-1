@@ -1,19 +1,65 @@
+# src/pipeline/base_pipeline.py
+
+"""
+base pipeline skeleton for the ML workflow.
+handles:
+- loading and preprocessing data
+- placeholder model training
+- placeholder evaluation structure
+
+fill in as needed once models are implemented.
+"""
+
+from __future__ import annotations
+
+from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
+from sklearn.linear_model import LogisticRegression
+
 from src.data.preprocessor import DataPreprocessor
 
+
 def load_data():
-    prep = DataPreprocessor(...)
+    # load and preprocess the dataset using the DataPreprocessor
+    # remember...
+    # "in scripts we can just do
+    # prep = DataPreprocessor(csv_path="...", label_col="label")
+    # X_train, X_test, y_train, y_test = prep.process()"
+    prep = DataPreprocessor(
+        csv_path="data/raw/dataset_1.csv",
+        label_col="label",
+        test_size=0.2,
+        random_state=42,
+        dropna=True
+    )
     return prep.process()
 
-def train_model(model):
-    # model.fit(X_train, y_train)
-    # return model
-    pass
 
-def evaluate_model(model):
-    # predictions, accuracy, f1, confusion matrix placeholder
-    pass
+def train_model(model, X_train, y_train):
+    # generic training wrapper
+    model.fit(X_train, y_train)
+    return model
+
+
+def evaluate_model(model, X_test, y_test):
+    # run simple evaluation metrics
+    preds = model.predict(X_test)
+    acc = accuracy_score(y_test, preds)
+    f1 = f1_score(y_test, preds, average="weighted")
+    cm = confusion_matrix(y_test, preds)
+
+    print("Accuracy:", acc)
+    print("Weighted F1:", f1)
+    print("Confusion Matrix:\n", cm)
+
+    return acc, f1, cm
+
 
 if __name__ == "__main__":
     X_train, X_test, y_train, y_test = load_data()
-    # example placeholder: train_model(LogisticRegression())
-    pass
+
+    # placeholder example model
+    model = LogisticRegression(max_iter=500)
+    model = train_model(model, X_train, y_train)
+
+    print("\n=== Evaluation ===")
+    evaluate_model(model, X_test, y_test)
