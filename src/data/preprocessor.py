@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 from dataclasses import dataclass 
 from typing import Tuple, Optional
 
@@ -10,6 +11,10 @@ from sklearn.impute import SimpleImputer
 
 @dataclass
 class DataPreprocessor:
+
+    # in scripts we can just do
+    # prep = DataPreprocessor(csv_path="...", label_col="label")
+    # X_train, X_test, y_train, y_test = prep.process()
 
     # constructor variables 
     csv_path: str # file-path to the dataset we want to preprocess
@@ -69,9 +74,7 @@ class DataPreprocessor:
         return X_train_scaled, X_test_scaled, y_train, y_test
 
     def process(self) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        # in scripts we can just do
-        # prep = DataPreprocessor(csv_path="...", label_col="label")
-        # X_train, X_test, y_train, y_test = prep.process()
+
         df = self.load()
         df = self.clean(df)
         return self.split_encode_scale(df)
