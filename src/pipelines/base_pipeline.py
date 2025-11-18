@@ -22,7 +22,7 @@ from sklearn.linear_model import LogisticRegression
 from src.data.preprocessor import DataPreprocessor
 
 
-def load_data():
+def load_data() -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     # load and preprocess the dataset using the DataPreprocessor
     # remember...
     # "in scripts we can just do
