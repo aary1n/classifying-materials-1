@@ -13,7 +13,9 @@ fill in as needed once models are implemented.
 from __future__ import annotations
 
 from typing import Tuple, Any
+import numpy as np
 
+from sklearn.base import ClassifierMixin
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
 from sklearn.linear_model import LogisticRegression
 
@@ -36,13 +38,13 @@ def load_data():
     return prep.process()
 
 
-def train_model(model, X_train, y_train):
+def train_model(model: Any, X_train: np.ndarray, y_train:np.ndarray) -> Any:
     # generic training wrapper
     model.fit(X_train, y_train)
     return model
 
 
-def evaluate_model(model, X_test, y_test):
+def evaluate_model(model: ClassifierMixin, X_test: np.ndarray, y_test: np.ndarray) -> Tuple[float, float, np.ndarray]:
     # run simple evaluation metrics
     preds = model.predict(X_test)
     acc = accuracy_score(y_test, preds)
