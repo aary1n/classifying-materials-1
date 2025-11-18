@@ -1,4 +1,4 @@
-# src/pipeline/base_pipeline.py
+# src/pipelines/base_pipeline.py
 
 """
 base pipeline skeleton for the ML workflow.
