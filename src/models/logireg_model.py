@@ -1,3 +1,8 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+
 def plot_feature_vs_label(data, feature_col, label_col='label', yes_no_col='Yes/No'):
     # Drop/filter-out rows with missing feature or label
     filtered = data.dropna(subset=[feature_col, yes_no_col])
@@ -24,8 +29,6 @@ def plot_feature_vs_label(data, feature_col, label_col='label', yes_no_col='Yes/
     print(f"Logistic Regression accuracy: {logistic.score(X, y):.3f}")
 
 
-import pandas as pd
-
 # import csv data, then print it out (just to double check)
 ### atm I'm importing from my desktop so it'll give a error for other ppl
 data_1 = pd.read_csv(r'C:\Users\kenog\Desktop\Y2 coding\dataset_1.csv')
@@ -45,3 +48,4 @@ plot_feature_vs_label(data_1, 'thermal_expansion_coeff')
 plot_feature_vs_label(data_1, 'young_modulus')
 plot_feature_vs_label(data_1, 'hardness')
 plot_feature_vs_label(data_1, 'lattice_parameter')
+
