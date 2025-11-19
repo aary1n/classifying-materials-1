@@ -1,0 +1,28 @@
+### have to add this for LogisticRegression
+from sklearn.linear_model import LogisticRegression
+
+#prepare processed data using the processing class
+
+
+### for dataset_1
+prep = DataPreprocessor(csv_path=r"C:\Users\kenog\Desktop\Y2 coding\dataset_1.csv", label_col="label")
+X_train, X_test, y_train, y_test = prep.process()
+
+#apply LogisticRegression to data
+#can be randamised by changing "random_state" value (0=nothing is random)
+log_reg = LogisticRegression(random_state = 0).fit(X_train, y_train)
+
+#score the prediction accuracy
+log_reg.score(X_train, y_train)  #1.0 accuracy
+log_reg.score(X_test, y_test)    #1.0 accuracy
+
+
+###for dataset_2 (same procedure)
+prep_2 = DataPreprocessor(csv_path=r"C:\Users\kenog\Desktop\Y2 coding\dataset_2.csv", label_col="label")
+X_train_2, X_test_2, y_train_2, y_test_2 = prep_2.process()
+
+log_reg_2 = LogisticRegression(random_state = 0).fit(X_train_2, y_train_2)
+
+log_reg_2.score(X_train_2, y_train_2)  #0.9829931972789115 accuracy
+log_reg_2.score(X_test_2, y_test_2)    #0.9594594594594594 accuracy
+#pretty good accuracy?? 
