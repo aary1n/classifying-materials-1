@@ -9,7 +9,7 @@ prep = DataPreprocessor(csv_path=r"C:\Users\kenog\Desktop\Y2 coding\dataset_1.cs
 X_train, X_test, y_train, y_test = prep.process()
 
 #apply LogisticRegression to data
-#can be randamised by changing "random_state" value (0=nothing is random)
+# the value in "random_state" makes the training pattern replicable (think of a minecraft "seed")
 log_reg = LogisticRegression(random_state = 0).fit(X_train, y_train)
 
 #score the prediction accuracy
