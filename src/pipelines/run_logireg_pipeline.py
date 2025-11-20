@@ -27,3 +27,27 @@ log_reg_2.score(X_train_2, y_train_2)  #0.9829931972789115 accuracy
 log_reg_2.score(X_test_2, y_test_2)    #0.9594594594594594 accuracy
 #pretty good accuracy?? 
 
+
+          ###for better comparison: 
+#use Aryan's "def evaluate_model" function
+
+#dataset_1
+acc, f1, cm = evaluate_model(log_reg, X_test, y_test)
+'''
+Accuracy: 1.0
+Weighted F1: 1.0
+Confusion Matrix:
+ [[ 92   0]
+ [  0 812]]
+ '''
+
+#dataset_2
+acc, f1, cm = evaluate_model(log_reg_2, X_test_2, y_test_2)
+'''
+Accuracy: 0.9594594594594594
+Weighted F1: 0.9593927199561002
+Confusion Matrix:
+ [[37  0]
+ [ 3 34]]
+ '''
+
