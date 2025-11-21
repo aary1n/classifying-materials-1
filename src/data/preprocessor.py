@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass 
-from typing import Tuple, Optional
+from typing import Tuple, Optional, List
 
 import numpy as np
 import pandas as pd
@@ -24,17 +24,28 @@ class DataPreprocessor:
     test_size: float = 0.2 # how much of the data set to allocate to the test set
     random_state: int = 42 # seed to initialise a pseudo-random number generator. think minecraft seed lol
     dropna: bool = True # drop rows with missing values or not. will add imputation for = False?
+    scale: bool = True # NEW: whether to StandardScale X or not
 
     # fitted objects
     scaler: Optional[StandardScaler] = None
     label_encoder: Optional[LabelEncoder] = None
     imputer: Optional[SimpleImputer] = None
+    feature_names_: Optional[List[str]] = None  # NEW
 
     def load(self) -> pd.DataFrame:
         # load the csv into a pandas dataframe
         return pd.read_csv(self.csv_path)
     
     def clean(self, df: pd.DataFrame) -> pd.DataFrame:
+        # (optional) dataset-1 specific Conductivity cleaning example
+        if self.label_col == "Conductivity" and df[self.label_col].dtype == object:
+            df[self.label_col] = (
+                df[self.label_col]
+                .astype(str)
+                .str.strip()
+                .str.replace("\\", "", regex=False)
+                .str.replace("}", "", regex=False)
+            )
         # drop rows with any missing values
         if self.dropna:
             return df.dropna(axis=0)
@@ -54,6 +65,9 @@ class DataPreprocessor:
         X = df.drop(columns=[self.label_col])
         y = df[self.label_col]
 
+        # store feature names
+        self.feature_names_ = X.columns.to_list()
+
         # encode labels
         self.label_encoder = LabelEncoder()
         y_enc = self.label_encoder.fit_transform(y)
@@ -68,12 +82,15 @@ class DataPreprocessor:
         X_train = self.imputer.fit_transform(X_train)
         X_test = self.imputer.transform(X_test)
 
-        # scale for non-tree models
-        self.scaler = StandardScaler()
-        X_train_scaled = self.scaler.fit_transform(X_train)
-        X_test_scaled = self.scaler.transform(X_test)
+        if self.scale:
+            # scale for non-tree models
+            self.scaler = StandardScaler()
+            X_train = self.scaler.fit_transform(X_train)
+            X_test = self.scaler.transform(X_test)
+        else:
+            self.scaler = None  # tree models don't need scaling
 
-        return X_train_scaled, X_test_scaled, y_train, y_test
+        return X_train, X_test, y_train, y_test
 
     def process(self) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
 

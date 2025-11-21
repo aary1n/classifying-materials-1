@@ -7,6 +7,7 @@ import numpy as np
 
 from sklearn.base import BaseEstimator
 from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
 # later: from sklearn.neighbors import KNeighborsClassifier
 # later: from sklearn.svm import SVC
 
@@ -22,6 +23,13 @@ def build_model(model_name: str, **kwargs) -> BaseEstimator:
     #     return KNeighborsClassifier(**kwargs)
     # elif model_name == "svm":
     #     return SVC(**kwargs)
+    elif model_name == "rf":
+        return RandomForestClassifier(
+            n_estimators=300,
+            max_depth=None,
+            random_state=42,
+            **kwargs,
+        )        
     else:
         raise ValueError(f"Unknown model_name: {model_name}")
 
@@ -32,6 +40,7 @@ def load_data_generic(
     test_size: float = 0.2,
     random_state: int = 42,
     dropna: bool = True,
+    scale: bool = True,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """
     more flexible loader than base_pipeline.load_data(), which is fixed to dataset_1
@@ -42,6 +51,7 @@ def load_data_generic(
         test_size=test_size,
         random_state=random_state,
         dropna=dropna,
+        scale=scale,
     )
     return prep.process()
 
