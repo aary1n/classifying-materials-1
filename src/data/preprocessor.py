@@ -37,8 +37,12 @@ class DataPreprocessor:
         return pd.read_csv(self.csv_path)
     
     def clean(self, df: pd.DataFrame) -> pd.DataFrame:
-        # (optional) dataset-1 specific Conductivity cleaning example
-        if self.label_col == "Conductivity" and df[self.label_col].dtype == object:
+        # drop rows with any missing values first
+        if self.dropna:
+            df = df.dropna(axis=0)
+
+        # always clean the label column by treating it as string
+        if self.label_col in df.columns:
             df[self.label_col] = (
                 df[self.label_col]
                 .astype(str)
@@ -46,10 +50,8 @@ class DataPreprocessor:
                 .str.replace("\\", "", regex=False)
                 .str.replace("}", "", regex=False)
             )
-        # drop rows with any missing values
-        if self.dropna:
-            return df.dropna(axis=0)
-        return df 
+
+        return df
 
     def save_cleaned_data(self, X_train_scaled: np.ndarray, X_test_scaled: np.ndarray, y_train: np.ndarray, y_test: np.ndarray, output_path: str) -> None:
         """
