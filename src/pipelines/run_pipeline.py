@@ -76,6 +76,9 @@ def run_pipeline(
     if model_kwargs is None:
         model_kwargs = {}
 
+    # tree models don't need scaling
+    scale = model_name not in {"rf"}
+
     # 1) data
     X_train, X_test, y_train, y_test = load_data_generic(
         csv_path=csv_path,
@@ -83,6 +86,7 @@ def run_pipeline(
         test_size=test_size,
         random_state=random_state,
         dropna=dropna,
+        scale=scale,
     )
 
     # 2) model
@@ -107,7 +111,7 @@ if __name__ == "__main__":
     results = run_pipeline(
         csv_path="data/raw/dataset_1.csv",
         label_col="label",
-        model_name="logi_reg",
-        random_state=0,
+        model_name="rf",
+        random_state=42,
     )
     print("\nResults summary:", results)
