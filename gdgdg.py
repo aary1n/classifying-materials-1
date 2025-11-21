@@ -81,13 +81,12 @@ class DataPreprocessor:
     
     #import kNN library...?
 from sklearn.neighbors import KNeighborsClassifier
-from collections import Counter #do i need...? to count the num of closest??
 from sklearn.model_selection import cross_val_score
 
 #load data?? or get preprocessed data
 # data = pd.read_excel(r"C:\Users\lizhe\Desktop\Python\dataset_1_cleaned.xlsx")
 #call helper method?? the def aaryan give
-prep = DataPreprocessor(csv_path=r"C:\Users\lizhe\Desktop\Python\dataset_1_cleaned.xlsx", label_col="label") #put class for processor.??? 2 parameters
+prep = DataPreprocessor(csv_path=r"C:\Users\lizhe\Desktop\Python\dataset_1.csv", label_col="label") #put class for processor.??? 2 parameters
 X_train_scaled, X_test_scaled, y_train, y_test = prep.process() #takes function process from class above!!
 
 #1. select k value...?by just looping thru a set of values??
@@ -121,30 +120,68 @@ model = KNeighborsClassifier(n_neighbors=best_k)
 model.fit(X_train_scaled, y_train)
 
 # Evaluate
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+from sklearn.metrics import accuracy_score, classification_report, f1_score, confusion_matrix
+print("Starting evaluation...")
 y_pred = model.predict(X_test_scaled)
 print("Accuracy:", accuracy_score(y_test, y_pred))
+print("F1 Score:", f1_score(y_test, y_pred, average='binary'))
 print("\nClassification Report:\n", classification_report(y_test, y_pred))
 print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
 
+#print confusion matrix
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.metrics import confusion_matrix
+
+cm = confusion_matrix(y_test, y_pred)
+
+plt.figure(figsize=(6, 5))
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
+            xticklabels=['Non-Conductive', 'Conductive'],
+            yticklabels=['Non-Conductive', 'Conductive'])
+plt.xlabel('Predicted Label')
+plt.ylabel('True Label')
+plt.title('Confusion Matrix Visualization')
+plt.tight_layout()
+plt.show()
 
 
 
-#2. function for euclidean dist
-# def euclidean_distance(point1, point2):
-#     return np.sqrt(np.sum((np.array(point1) - np.array(point2))**2))
 
-# #3. apply kNN function??
-# def knn_predict(training_data, training_labels, test_point, k):
-#     distances = []
-#     for i in range(len(training_data)):
-#         dist = euclidean_distance(test_point, training_data[i])
-#         distances.append((dist, training_labels[i]))
-#     distances.sort(key=lambda x: x[0])
-#     k_nearest_labels = [label for _, label in distances[:k]]
-#     return Counter(k_nearest_labels).most_common(1)[0][0]
+#AARYAN'S CODE- CAN DO F1?? but why cannot print..????
 
-#4. train data
+# def evaluate_model(model: BaseEstimator, X_test: np.ndarray, y_test: np.ndarray) -> Tuple[float, float, np.ndarray]:
+#     """
+#     evaluate a trained classifier on test data
+
+#     parameters:
+#     ----------
+#     model : BaseEstimator
+#         trained model with a .predict method
+#     X_test : np.ndarray
+#         test features
+#     y_test : np.ndarray
+#         true test labels
+
+#     returns:
+#     -------
+#     acc : float
+#         accuracy score
+#     f1 : float
+#         weighted F1 score
+#     cm : np.ndarray
+#         confusion matrix
+#     """
+#     preds = model.predict(X_test)
+#     acc = accuracy_score(y_test, preds)
+#     f1 = f1_score(y_test, preds, average="weighted")
+#     cm = confusion_matrix(y_test, preds)
+
+#     print("Accuracy:", acc)
+#     print("Weighted F1:", f1)
+#     print("Confusion Matrix:\n", cm)
+
+#     return acc, f1, cm
 
 
-#5. classification?
+# #5. classification?
