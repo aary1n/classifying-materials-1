@@ -107,7 +107,7 @@ def run_pipeline(
 
 
 if __name__ == "__main__":
-    # example: dataset_1 + logistic regression
+    # example: dataset_1 + random forest
     results = run_pipeline(
         csv_path="data/raw/dataset_1.csv",
         label_col="label",
