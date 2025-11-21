@@ -16,7 +16,7 @@ from src.pipelines.base_pipeline import train_model, evaluate_model
 
 # simple model registry – extend as team adds models
 def build_model(model_name: str, **kwargs) -> BaseEstimator:
-    if model_name == "log_reg":
+    if model_name == "logi_reg":
         return LogisticRegression(max_iter=500, **kwargs)
     # elif model_name == "knn":
     #     return KNeighborsClassifier(**kwargs)
@@ -49,7 +49,7 @@ def load_data_generic(
 def run_pipeline(
     csv_path: str,
     label_col: str = "label",
-    model_name: str = "log_reg",
+    model_name: str = "logi_reg",
     test_size: float = 0.2,
     random_state: int = 42,
     dropna: bool = True,
