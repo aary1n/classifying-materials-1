@@ -77,7 +77,7 @@ def run_pipeline(
         model_kwargs = {}
 
     # tree models don't need scaling
-    scale = model_name not in {"rf"}
+    scale = model_name not in {"rf"} # so we only scale non-tree models
 
     # 1) data
     X_train, X_test, y_train, y_test = load_data_generic(

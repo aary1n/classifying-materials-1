@@ -41,6 +41,9 @@ class DataPreprocessor:
         if self.dropna:
             df = df.dropna(axis=0)
 
+        # ensure we have a proper copy before mutating
+        df = df.copy()
+
         # always clean the label column by treating it as string
         if self.label_col in df.columns:
             df[self.label_col] = (
