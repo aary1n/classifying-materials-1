@@ -8,6 +8,8 @@ import numpy as np
 from sklearn.base import BaseEstimator
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
 # later: from sklearn.neighbors import KNeighborsClassifier
 # later: from sklearn.svm import SVC
 
@@ -19,10 +21,10 @@ from src.pipelines.base_pipeline import train_model, evaluate_model
 def build_model(model_name: str, **kwargs) -> BaseEstimator:
     if model_name == "logi_reg":
         return LogisticRegression(max_iter=500, **kwargs)
-    # elif model_name == "knn":
-    #     return KNeighborsClassifier(**kwargs)
-    # elif model_name == "svm":
-    #     return SVC(**kwargs)
+    elif model_name == "knn":
+        return KNeighborsClassifier(**kwargs)
+    elif model_name == "svm":
+        return SVC(**kwargs)
     elif model_name == "rf":
         return RandomForestClassifier(
             n_estimators=300,
@@ -107,11 +109,59 @@ def run_pipeline(
 
 
 if __name__ == "__main__":
-    # example: dataset_1 + random forest
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description="Run ML pipeline on a dataset.")
+
+    parser.add_argument("--csv_path", type=str, default="data/raw/dataset_1.csv",
+                        help="Path to input CSV file.")
+
+    parser.add_argument("--label_col", type=str, default="label",
+                        help="Name of the label column.")
+
+    parser.add_argument("--model_name", type=str, default="logi_reg",
+                        choices=["logi_reg", "knn", "svm", "rf"],
+                        help="Model to use.")
+
+    parser.add_argument("--test_size", type=float, default=0.2,
+                        help="Train/test split size.")
+
+    parser.add_argument("--random_state", type=int, default=42,
+                        help="Random seed.")
+
+    parser.add_argument("--dropna", action="store_true",
+                        help="Drop rows with NA values.")
+
+    parser.add_argument("--model_kwargs", type=str, default="{}",
+                        help="JSON string of model-specific kwargs e.g. '{\"kernel\": \"rbf\"}'")
+
+    args = parser.parse_args()
+
+    # Parse the JSON safely
+    try:
+        model_kwargs = json.loads(args.model_kwargs)
+    except json.JSONDecodeError:
+        raise ValueError("model_kwargs must be valid JSON. Example: '{\"kernel\": \"rbf\"}'")
+
     results = run_pipeline(
-        csv_path="data/raw/dataset_1.csv",
-        label_col="label",
-        model_name="rf",
-        random_state=42,
+        csv_path=args.csv_path,
+        label_col=args.label_col,
+        model_name=args.model_name,
+        test_size=args.test_size,
+        random_state=args.random_state,
+        dropna=args.dropna,
+        model_kwargs=model_kwargs,
     )
+
     print("\nResults summary:", results)
+   
+
+# NEW: CLI IMPLEMENTATION!!!! try terminal commnands like:
+# python -m src.pipelines.run_pipeline --model_name logi_reg
+# python -m src.pipelines.run_pipeline --model_name knn
+# python -m src.pipelines.run_pipeline --model_name rf
+# python -m src.pipelines.run_pipeline --model_name svm --model_kwargs "{\"kernel\": \"rbf\"}"
+
+# make sure your terminal is using cmd, not PowerShell
+
