@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 #-----------------------------------------------------------
 
 # Dataset_1 Pre=Processing
-prep_Dataset_1 = DataPreprocessor(csv_path='dataset_1.csv', label_col='label') #Creating DataPreprocessor Class for Dataset 1
+prep_Dataset_1 = DataPreprocessor(csv_path='data/raw/dataset_1.csv', label_col='label') #Creating DataPreprocessor Class for Dataset 1
 X_train_D1, X_test_D1, y_train_D1, y_test_D1 = prep_Dataset_1.process()        # Running the Load->Clean->split_encode_scale treatment and assigning it to 4 np arrays
 
 #Optimising the hyperparameters C, gamma and kernel of SVM for Dataset 1
@@ -85,15 +85,9 @@ for i, imp in enumerate(perm_importance.importances_mean):
 #SVM for Dataset_2
 #-----------------------------------------------------------
 
-#Dataset 2 requires a different treatment in Pre-processing due to already being scaled and encoded
-prep_Dataset_2 = DataPreprocessor(csv_path='dataset_2.csv', label_col='label')
-D2_df =prep_Dataset_2.load()            #loading csv into a dataframe
-
-D2_df = prep_Dataset_2.clean(D2_df)     #dropping rows with blanks
-X=D2_df.drop(columns=['label'])         #Preprocessor has the test/train split tied to the split_encode_scale functiion. But dataset_2 is already scaled and encoded
-y=D2_df['label']                        # so we manually train_test_split from sklearn
-
-X_train_D2, X_test_D2, y_train_D2,y_test_D2 = train_test_split(X,y, test_size=0.2, random_state=43, stratify=y)
+#Dataset 2 Pre-processing
+prep_Dataset_2 = DataPreprocessor(csv_path='data/raw/dataset_2.csv', label_col='label')
+X_train_D2, X_test_D2, y_train_D2,y_test_D2=prep_Dataset_2.process()   #Assign our test and training sets to numpy arrays
 
 #Optimising the hyperparameters for Dataset 2
 clf_D2 = GridSearchCV( SVC(),{
