@@ -182,7 +182,7 @@ plt.fill_between(train_sizes, train_mean - train_std, train_mean + train_std, al
 plt.fill_between(train_sizes, val_mean - val_std, val_mean + val_std, alpha=0.1, color='g')
 
 plt.xlabel('Training Set Size', fontsize=12)
-plt.ylabel('F1 Score', fontsize=12)
+plt.ylabel('Accuracy Score', fontsize=12)
 plt.title(f'Learning Curve - SVM (Dataset 2)\nBest params: {clf_D2.best_params_}', fontsize=14)
 plt.legend(loc='lower right', fontsize=10)
 plt.grid(True, alpha=0.3)
@@ -193,3 +193,4 @@ plt.show()
 # Print summary
 print(f"Final training score: {train_mean[-1]:.4f} (+/- {train_std[-1]:.4f})")
 print(f"Final CV score: {val_mean[-1]:.4f} (+/- {val_std[-1]:.4f})")
+
