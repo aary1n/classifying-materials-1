@@ -1,3 +1,5 @@
+        #Code written by Aaroh Jain
+
 # `cd classifying-materials-1`
 # python -m src.models.svm_model
 
@@ -195,4 +197,5 @@ plt.show()
 # Print summary
 print(f"Final training score: {train_mean[-1]:.4f} (+/- {train_std[-1]:.4f})")
 print(f"Final CV score: {val_mean[-1]:.4f} (+/- {val_std[-1]:.4f})")
+
 
