@@ -46,10 +46,10 @@ cm = confusion_matrix(y_test, y_pred)
 plt.figure(figsize=(6, 5))
 sns.heatmap(
     cm, annot=True, fmt="d", cmap="Blues",
-    xticklabels=["Predicted 0", "Predicted 1"],
-    yticklabels=["Actual 0", "Actual 1"]
+    xticklabels=["0", "1"],
+    yticklabels=["0", "1"]
 )
-plt.title("Confusion Matrix — Random Forest(Dataset 1)")
+plt.title("Confusion Matrix — RF (Dataset 1)")
 plt.xlabel("Predicted label")
 plt.ylabel("Actual label")
 
@@ -66,7 +66,7 @@ for name, importance in sorted(zip(feature_names, importances), key=lambda x: x[
 # ---- Create feature importance plot (NO SHOW YET)
 plt.figure(figsize=(12, 6))
 sns.barplot(x=importances, y=feature_names, orient="h")
-plt.title("Feature Importance — Random Forest (Dataset 1)")
+plt.title("Feature Importance — RF (Dataset 1)")
 plt.xlabel("Importance")
 plt.ylabel("Feature")
 
