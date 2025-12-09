@@ -15,10 +15,11 @@ from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import learning_curve, StratifiedKFold
 from src.data.preprocessor import DataPreprocessor
+from src.pipelines.base_pipeline import evaluate_model
 import seaborn as sns
 
 #prepare processed data using the processing class (old version!)
-prep = DataPreprocessor("data/raw/dataset_1.csv", label_col="label")
+prep = DataPreprocessor(csv_path="data/raw/dataset_1.csv", label_col="label")
 X_train, X_test, y_train, y_test = prep.process()
 
 prep_2 = DataPreprocessor(csv_path="data/raw/dataset_2.csv", label_col="label")
@@ -44,7 +45,7 @@ feature_names = df.drop(columns=['label']).columns.tolist()
 importances = np.abs(log_reg.coef_[0])
 
 
-# Sort features by importance (optional, but recommended)
+# Sort features by importance
 indices = np.argsort(importances)[::-1]
 importances = importances[indices]
 feature_names = np.array(feature_names)[indices]
@@ -64,40 +65,6 @@ import numpy as np
 from sklearn.base import BaseEstimator
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix, ConfusionMatrixDisplay
 
-# Using the in-notebook DataPreprocessor class (no external import)
-
-def evaluate_model(model: BaseEstimator, X_test: np.ndarray, y_test: np.ndarray) -> Tuple[float, float, np.ndarray]:
-    """
-    evaluate a trained classifier on test data
-
-    parameters:
-    ----------
-    model : BaseEstimator
-        trained model with a .predict method
-    X_test : np.ndarray
-        test features
-    y_test : np.ndarray
-        true test labels
-
-    returns:
-    -------
-    acc : float
-        accuracy score
-    f1 : float
-        weighted F1 score
-    cm : np.ndarray
-        confusion matrix
-    """
-    preds = model.predict(X_test)
-    acc = accuracy_score(y_test, preds)
-    f1 = f1_score(y_test, preds, average="weighted")
-    cm = confusion_matrix(y_test, preds)
-
-    print("Accuracy:", acc)
-    print("Weighted F1:", f1)
-    print("Confusion Matrix:\n", cm)
-
-    return acc, f1, cm
 
 
       ### first train for dataset_2 normally, and another using GridSearch
@@ -135,6 +102,25 @@ Best parameters: {'C': 0.01, 'class_weight': {0: 1, 1: 8}, 'penalty': 'l2', 'sol
 Best cross-validated accuracy score: 0.9932203389830508
 '''
 
+      ### finally plots the feature importance plot for dataset_2 (same procedure as dataset_1)
+df_2= pd.read_csv("data/raw/dataset_2.csv")
+feature_names_2 = df_2.drop(columns=['label']).columns.tolist()
+ 
+importances_2 = np.abs(best_log_reg_2.coef_[0]) 
+ 
+indices_2 = np.argsort(importances_2)[::-1]
+sorted_importances_2 = importances_2[indices_2]
+sorted_feature_names_2 = np.array(feature_names_2)[indices_2]
+ 
+# Plot
+plt.figure(figsize=(12, 6))
+sns.barplot(x=sorted_importances_2, y=sorted_feature_names_2, orient="h")
+plt.title("Feature Importance — LR (Dataset 2)")
+plt.xlabel("Absolute Coefficient Value")
+plt.ylabel("Feature")
+plt.tight_layout()
+plt.show()
+
 
 #use the above function to evaluate dataset_1
 acc, f1, cm = evaluate_model(log_reg, X_test, y_test)
@@ -144,16 +130,6 @@ Weighted F1: 1.0
 Confusion Matrix:
  [[ 92   0]
  [  0 812]]
- '''
-
-#use the above function to evaluate dataset_2
-acc, f1, cm = evaluate_model(log_reg_2, X_test_2, y_test_2)
-'''
-Accuracy: 0.9594594594594594
-Weighted F1: 0.9593927199561002
-Confusion Matrix:
- [[37  0]
- [ 3 34]]
  '''
 
 #use the above function to evaluate dataset_2, using the parameters from GridSearch
@@ -171,13 +147,11 @@ ConfusionMatrixDisplay.from_estimator(log_reg, X_test, y_test, cmap='Blues')
 plt.title("Log_reg - dataset_1")
 plt.show()
 
-ConfusionMatrixDisplay.from_estimator(log_reg_2, X_test_2, y_test_2, cmap='Blues')
-plt.title("Log_reg - dataset_2")
-plt.show()
-
 ConfusionMatrixDisplay.from_estimator(best_log_reg_2, X_test_2, y_test_2, cmap='Blues')
 plt.title("Best_Log_reg - dataset_2")
 plt.show()
+
+
 
 ### Compute learning curve
 train_sizes, train_scores, test_scores = learning_curve(
