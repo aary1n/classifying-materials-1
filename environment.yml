@@ -1,0 +1,17 @@
+name: mate50001-team1  # or "mate50001" if you want to match the README badge
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - numpy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - joblib            # used in src/pipelines/train_knn_dataset1.py
+  - jupyter           # to run the notebooks
+  - ipykernel         # to register the kernel
+  - openpyxl          # if you ever use the commented pd.read_excel() lines
+  # pip:
+  #   - <add any pip-only deps here>
