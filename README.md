@@ -86,7 +86,7 @@ Conda:
 
 ```bash
 conda env create -f environment.yml
-conda activate mate50001
+conda activate mate50001-team1
 ```
 
 or pip:
