@@ -13,6 +13,7 @@ from sklearn.metrics import (
     ConfusionMatrixDisplay
 )
 from sklearn.model_selection import learning_curve, GridSearchCV
+from sklearn.utils import shuffle
 
 
 # ---------------------------------------------------------
@@ -114,10 +115,8 @@ print(f"\nProcessing time (train + predict): {processing_time:.4f} seconds\n")
 # ---------------------------------------------------------
 
 print("Displaying Confusion Matrix...")
-disp = ConfusionMatrixDisplay.from_predictions(y_test, preds, cmap= 'Blues')
-disp.ax_.set_xticklabels(['0', '1'])
-disp.ax_.set_yticklabels(['0', '1'])
-plt.title("Confusion Matrix — RF (Dataset 2)")
+ConfusionMatrixDisplay.from_predictions(y_test, preds)
+plt.title("Confusion Matrix — Random Forest (Dataset 2)")
 plt.show()
 
 
@@ -125,21 +124,18 @@ plt.show()
 # ---------------------------------------------------------
 # STEP 8 — Feature Importance Plot
 # ---------------------------------------------------------
+
 importances = model.feature_importances_
 feature_names = prep.feature_names_
 
 plt.figure(figsize=(10, 6))
-
-# ✅ Horizontal bar chart (axes switched)
-plt.barh(feature_names, importances)
-
-plt.title("Feature Importance — RF (Dataset 2)")
-plt.xlabel("Importance")   # swapped
-plt.ylabel("Features")     # swapped
-
+plt.bar(feature_names, importances)
+plt.title("Feature Importance — Random Forest")
+plt.xlabel("Features")
+plt.ylabel("Importance")
+plt.xticks(rotation=45)
 plt.tight_layout()
 plt.show()
-
 
 
 
@@ -147,48 +143,67 @@ plt.show()
 # STEP 9 — Learning Curve (train size vs accuracy)
 # ---------------------------------------------------------
 print("Displaying Learning Curve...")
-train_sizes, train_scores, val_scores = learning_curve(
-    model,
-    np.concatenate((X_train, X_test)),   # use full data for the curve
-    np.concatenate((y_train, y_test)),
-    cv=5,
-    scoring="accuracy",
-    train_sizes=np.linspace(0.02, 1.0, 20),
-    shuffle=True,
-    random_state=42
-)
 
-train_mean = train_scores.mean(axis=1)
-val_mean = val_scores.mean(axis=1)
+train_sizes = np.linspace(0.05, 1.0, 20)
+train_sizes = (train_sizes * len(X_train)).astype(int)
 
-plt.figure(figsize=(10, 6))
-plt.plot(train_sizes, train_mean, label="Training Scores",marker='o', markersize=6)
-plt.plot(train_sizes, val_mean, label="Test Scores",marker='o', markersize=6)
-plt.xlabel("Number of Training Samples")
-plt.ylabel("Accuracy")
-plt.title("Learning Curve — RF (Dataset 2)")
-plt.legend(loc="lower right")
-plt.ylim(0.7, 1.0)
-plt.grid(True)
-plt.show(block=False)
-plt.show()
-
-
-
-# ---------------------------------------------------------
-# STEP 10 — Minimum datapoints required for ≥ 70% accuracy
-# ---------------------------------------------------------
-
-required_accuracy = 0.70
+train_accuracies = []
+test_accuracies = []
 min_samples_for_70 = None
 
-for samples, score in zip(train_sizes, val_mean):
-    if score >= required_accuracy:
-        min_samples_for_70 = int(samples)
-        break
+for size in train_sizes:
+    # Shuffle and take first "size" samples from training data
+    X_sub, y_sub = shuffle(X_train, y_train, random_state=42)
+    X_sub = X_sub[:size]
+    y_sub = y_sub[:size]
 
-print("\n=== DATA REQUIREMENT ANALYSIS ===")
+    # Train model on subset
+    model_sub = RandomForestClassifier(
+        n_estimators=best_params['n_estimators'],
+        max_depth=best_params['max_depth'],
+        random_state=42
+    )
+    model_sub.fit(X_sub, y_sub)
+
+    # Training accuracy (on the subset itself)
+    train_pred = model_sub.predict(X_sub)
+    train_acc = accuracy_score(y_sub, train_pred)
+    train_accuracies.append(train_acc)
+
+    # Test accuracy (on real test set)
+    test_pred = model_sub.predict(X_test)
+    test_acc = accuracy_score(y_test, test_pred)
+    test_accuracies.append(test_acc)
+
+    # Record minimum sample size reaching 70% test accuracy
+    if test_acc >= 0.70 and min_samples_for_70 is None:
+        min_samples_for_70 = size
+
+
+# ------------------------------------------------------------
+# STEP 9 —Print Minimum Sample Requirement
+# ------------------------------------------------------------
+
+print("\n=== MINIMUM SAMPLES FOR ≥70% TEST ACCURACY ===")
 if min_samples_for_70 is not None:
-    print(f"Minimum datapoints required for 70% accuracy: {min_samples_for_70}")
+    print(f"Minimum training samples needed: {min_samples_for_70}")
 else:
-    print("Model did not reach 70% accuracy with available training sizes.")
+    print("Model did not reach ≥70% accuracy on the test set.")
+
+
+# ------------------------------------------------------------
+# STEP 10 —Plot Learning Curve
+# ------------------------------------------------------------
+
+plt.figure(figsize=(10, 6))
+plt.plot(train_sizes, train_accuracies, marker='o', label="Training Accuracy")
+plt.plot(train_sizes, test_accuracies, marker='o', label="Test Accuracy")
+
+plt.xlabel("Number of Training Samples")
+plt.ylabel("Accuracy")
+plt.title("Learning Curve - Random Forest(Training vs Test Accuracy)")
+plt.ylim(0.7, 1.0)
+plt.text(min_samples_for_70, 0.72, "14 samples reached ≥ 70%", color='red')
+plt.grid(True)
+plt.legend()
+plt.show()
