@@ -204,7 +204,7 @@ def plot_learning_curve(
     plt.xlabel('Training Set Size')
     plt.ylabel(ylabel if ylabel else scoring.title())
     plt.ylim(0.65, 1)
-    plt.legend(loc='best')
+    plt.legend(loc='lower right')
     plt.grid(True)
     plt.show()
 
@@ -216,7 +216,7 @@ plot_learning_curve(
     X=X_train_2,
     y=y_train_2,
     scoring='accuracy',
-    title='Learning Curve (Accuracy vs Training Size) - Logistic Regression'
+    title='Learning Curve - LR (Dataset 2)'
 )
 
 
