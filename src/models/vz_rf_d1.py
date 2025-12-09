@@ -1,4 +1,4 @@
-from data_preprocessor import DataPreprocessor
+from src.data.preprocessor import DataPreprocessor
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix
 import seaborn as sns
@@ -11,8 +11,8 @@ import time
 start = time.time()
 
 prep = DataPreprocessor(
-    csv_path="/Users/vanessazhang/Desktop/Machine Learning Python project/dataset1_clean.csv",
-    label_col="Conductivity",
+    csv_path="data/raw/dataset_1.csv",
+    label_col="label",
     dropna=False,
     scale=False
 )

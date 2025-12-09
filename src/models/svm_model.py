@@ -1,3 +1,7 @@
+# `cd classifying-materials-1`
+# python -m src.models.svm_model
+
+
 from src.data.preprocessor import DataPreprocessor
 from sklearn.model_selection import train_test_split, learning_curve, GridSearchCV
 from sklearn.inspection import permutation_importance
@@ -7,8 +11,6 @@ from sklearn.svm import SVC
 from src.pipelines.base_pipeline import evaluate_model
 from sklearn.metrics import ConfusionMatrixDisplay
 import matplotlib.pyplot as plt
-
-
 
 #-----------------------------------------------------------
 #SVM for Dataset_1

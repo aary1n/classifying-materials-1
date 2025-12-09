@@ -4,7 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import joblib
 
-from data_preprocessor import DataPreprocessor
+from src.data.preprocessor import DataPreprocessor
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score,
@@ -19,7 +19,7 @@ from sklearn.model_selection import learning_curve, GridSearchCV
 # STEP 1 — Preprocess the dataset (single clean pipeline)
 # ---------------------------------------------------------
 
-csv_path = "/Users/vanessazhang/Desktop/Machine Learning Python project/original data set 2 csv version.csv"
+csv_path = "data/raw/dataset_2.csv"
 
 prep = DataPreprocessor(csv_path=csv_path, label_col="label")
 X_train, X_test, y_train, y_test = prep.process()
