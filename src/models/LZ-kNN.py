@@ -86,7 +86,7 @@ from sklearn.model_selection import cross_val_score
 #load data?? or get preprocessed data
 # data = pd.read_excel(r"C:\Users\lizhe\Desktop\Python\dataset_1_cleaned.xlsx")
 #call helper method?? the def aaryan give
-prep = DataPreprocessor(csv_path=r"C:\Users\lizhe\Desktop\Python\dataset_1.csv", label_col="label") #put class for processor.??? 2 parameters
+prep = DataPreprocessor(csv_path="data/raw/dataset_1.csv", label_col="label") #put class for processor.??? 2 parameters
 X_train_scaled, X_test_scaled, y_train, y_test = prep.process() #takes function process from class above!!
 
 #1. select k value...?by just looping thru a set of values??
@@ -144,6 +144,7 @@ plt.ylabel('True Label')
 plt.title('Confusion Matrix Visualization')
 plt.tight_layout()
 plt.show()
+
 
 
 
