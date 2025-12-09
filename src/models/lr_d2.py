@@ -114,11 +114,13 @@ param_grid = {
     [None, 'balanced'] + [{0: 1, 1: w} for w in range(2, 11)]  # Custom weights from x2 to x10   
 }
 
+cv_scheme = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
+
 #settings for the "best parameter search"
 grid = GridSearchCV(
     estimator=LogisticRegression(max_iter=1000),
     param_grid=param_grid,
-    cv=5,                   # 5-fold cross-validation
+    cv=cv_scheme,                   # 5-fold cross-validation
     scoring='accuracy',     ### scoring on: 'f1', 'accuracy', 'recall', etc.
     n_jobs=-1               # Use all available CPU cores
 )
@@ -177,16 +179,18 @@ ConfusionMatrixDisplay.from_estimator(best_log_reg_2, X_test_2, y_test_2, cmap='
 plt.title("Best_Log_reg - dataset_2")
 plt.show()
 
-from sklearn.model_selection import learning_curve, StratifiedKFold
 ### Compute learning curve
 train_sizes, train_scores, test_scores = learning_curve(
     estimator=best_log_reg_2,
     X=X_train_2,
     y=y_train_2,
-    cv=StratifiedKFold(n_splits=5),
+    cv=cv_scheme,
     scoring='accuracy',
     train_sizes=np.linspace(0.02, 1.0, 20)
 )
+
+train_mean = np.mean(train_scores, axis=1)
+test_mean = np.mean(test_scores, axis=1)
 
 ###function to plot the learning curve
 def plot_learning_curve(
@@ -212,9 +216,9 @@ def plot_learning_curve(
         scoring=scoring,
         train_sizes=train_sizes
     )
-    train_mean = np.mean(train_scores, axis=1)
+   # train_mean = np.mean(train_scores, axis=1)
     train_std = np.std(train_scores, axis=1)
-    test_mean = np.mean(test_scores, axis=1)
+   # test_mean = np.mean(test_scores, axis=1)
     test_std = np.std(test_scores, axis=1)
 
     plt.figure(figsize=figsize)
