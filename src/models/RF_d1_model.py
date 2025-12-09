@@ -1,3 +1,5 @@
+        #Code written by Vanessa Zhang
+
 from src.data.preprocessor import DataPreprocessor
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix
