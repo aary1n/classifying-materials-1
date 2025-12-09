@@ -81,7 +81,7 @@ param_grid = {
     [None, 'balanced'] + [{0: 1, 1: w} for w in range(2, 11)]  # Custom weights from x2 to x10   
 }
 
-cv_scheme = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
+cv_scheme = StratifiedKFold(n_splits=5)
 
 #settings for the "best parameter search"
 grid = GridSearchCV(
